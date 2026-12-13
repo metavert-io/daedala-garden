@@ -1,0 +1,26 @@
+// Camera bookmarks used by perf.mjs: x, y, z of the eye, then what it looks at; q: more address switches.
+// Seven views round the garden, then closer looks at the fall, the stream, the beach, the moss, the stones, the seasons and night.
+export const VIEWS = [
+  { id: 'veranda', name: 'Veranda', cam: [3.6, 1.5, 12.9, -0.2, 0.8, 0.0] },
+  { id: 'pond-edge', name: 'Pond’s edge', cam: [-2.3, 1.3, 5.1, -3.7, 0.0, 0.2] },
+  { id: 'under-maple', name: 'Under the maple', cam: [4.1, 1.45, 6.7, 0.6, 0.7, 0.0] },
+  { id: 'waterfall', name: 'Waterfall', cam: [6.3, 1.5, -2.2, 9.2, 1.35, -8.2] },
+  { id: 'pine-hill', name: 'Pine hill', cam: [-4.6, 1.6, -2.6, -8.2, 2.3, -7.1] },
+  { id: 'stone-court', name: 'Stone court', cam: [-7.2, 1.45, 12.0, -8.6, 0.25, 7.6] },
+  { id: 'above', name: 'From above', cam: [0.5, 15, 17, 0, 0, -1] },
+  { id: 'fall-close', name: 'The fall, close', cam: [8.6, 1.7, -6.9, 10.0, 1.6, -9.1] },
+  { id: 'fall-stone', name: 'The water-falling stone', cam: [9.55, 1.95, -8.05, 10.22, 1.95, -9.35] },
+  { id: 'stream', name: 'Down the stream', cam: [9.3, 1.9, -7.6, 6.6, 0.4, -3.2] },
+  { id: 'cascade', name: 'A cascade, low', cam: [7.9, 1.05, -5.0, 7.3, 0.7, -4.4] },
+  { id: 'beach', name: 'The pebble beach', cam: [-1.4, 1.0, 5.6, -3.3, 0.0, 3.4] },
+  { id: 'moss-ankle', name: 'Moss at ankle height', cam: [2.2, 0.35, 8.3, 1.2, 0.1, 6.6] },
+  { id: 'stone-close', name: 'A stone, close', cam: [-5.7, 1.1, -0.2, -4.3, 0.5, -1.6] },
+  { id: 'fern-close', name: 'Ferns and iris, close', cam: [4.4, 0.9, 1.8, 5.4, 0.2, 0.6] },
+  { id: 'winter-fall', name: 'Winter: the fall and its icicles', cam: [8.6, 1.7, -6.9, 10.0, 1.6, -9.1], q: 'season=winter&hour=11' },
+  { id: 'spring', name: 'Spring: the cherry in bloom', cam: [-4.0, 1.5, 3.4, -9.6, 2.3, -0.6], q: 'season=spring&hour=10' },
+  { id: 'summer-pond', name: 'Summer: lilies and koi', cam: [-1.5, 1.6, 4.4, -3.6, -0.2, 0.6], q: 'season=summer&hour=13' },
+  { id: 'rain', name: 'Rain', cam: [6.3, 1.5, -2.2, 9.2, 1.35, -8.2], q: 'rain=1&season=summer' },
+  { id: 'deck', name: 'The veranda deck, close', cam: [2.6, 1.35, 13.9, 1.4, 0.45, 11.9] },
+  { id: 'fence', name: 'Along the west fence', cam: [-10.2, 1.45, 6.0, -13.4, 1.1, 1.0] },
+  { id: 'night', name: 'Moonlight and the lantern', cam: [-3.9, 1.4, 3.8, -6.9, 0.6, 0.9], q: 'hour=22' },
+];

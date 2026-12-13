@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daedala Garden · a garden in a Japanese style, made with Daedala, live in three.js WebGPU</title>
+<meta name="theme-color" content="#0b0f0c">
+<style>html,body{margin:0;background:#0b0f0c}</style>
+</head>
+<body>
+<div id="loading" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#dfe6dc;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:#0b0f0c;z-index:10;transition:opacity .8s">
+  <div style="font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.6">Daedala · three.js WebGPU</div>
+  <div style="font-size:26px;font-weight:600">Daedala Garden</div>
+  <div id="loading-what" style="opacity:.7">Fetching the garden: stones, plants, water…</div>
+  <div style="width:260px;height:3px;background:#ffffff1c;border-radius:2px;overflow:hidden"><div id="loading-bar" style="width:0;height:100%;background:#dfe6dc;transition:width .3s"></div></div>
+</div>
+<script>
+  // a plain loading screen: the bar follows the bytes fetched (the page's data is about 90 MB), and it fades when the first frame is drawn
+  (function () {
+    if (location.search.includes('shot')) { document.getElementById('loading').remove(); return; }
+    var got = 0, total = 9e7, bar = document.getElementById('loading-bar'), of = window.fetch;
+    window.fetch = function () { return of.apply(this, arguments).then(function (r) { var n = +r.headers.get('content-length') || 0; got += n; bar.style.width = Math.min(96, got / total * 100) + '%'; return r; }); };
+    var t = setInterval(function () { if (window.__demo && window.__demo.ready) { clearInterval(t); var l = document.getElementById('loading'); l.style.opacity = 0; setTimeout(function () { l.remove(); }, 900); } }, 200);
+  })();
+</script>
+<script type="module" src="./src/garden.js"></script>
+</body>
+</html>

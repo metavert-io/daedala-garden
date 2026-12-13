@@ -1,0 +1,82 @@
+{
+  "name": "daedala-garden",
+  "title": "Daedala Garden",
+  "description": "A pond garden in a Japanese style made with Daedala: every stone, plant, texture and model grown by Daedala graphs, with the stream and the waterfall solved live in three.js WebGPU.",
+  "thumbnail": {
+    "src": "thumbnail.jpg",
+    "alt": "An autumn garden: a red maple overhangs a pond with a stone lantern, a slab bridge, stepping stones and a koi by the lilies."
+  },
+  "cli": "node --import ./tools/register.mjs tools/daedala-cli.mjs",
+  "scenes": [
+    "scenes/*.ts"
+  ],
+  "bakes": [
+    {
+      "name": "bake",
+      "run": "node --import ./tools/register.mjs bake.mjs",
+      "outputs": [
+        "web/public/data/garden/*.bin",
+        "web/public/data/garden/parts/*.json",
+        "web/public/data/garden/garden.json"
+      ],
+      "doc": "Terrain, rocks, the plant packs, sky visibility and the stream and fall: node bake.mjs [terrain rocks packs ao stream]."
+    },
+    {
+      "name": "plants",
+      "run": "node --import ./tools/register.mjs bake.mjs plants",
+      "outputs": [
+        "web/public/data/garden/tex/**",
+        "web/public/data/garden/parts/plants.json"
+      ],
+      "doc": "Foliage atlases, wood tiles, the blades and irises (about ten minutes)."
+    },
+    {
+      "name": "ground",
+      "run": "node --import ./tools/register.mjs bake.mjs ground",
+      "outputs": [
+        "web/public/data/garden/tex/**",
+        "web/public/data/garden/parts/ground.json"
+      ],
+      "doc": "The ground's tiles, the bed and the moss."
+    },
+    {
+      "name": "models",
+      "run": "node --import ./tools/register.mjs bake.mjs models",
+      "outputs": [
+        "web/public/data/garden/*.glb"
+      ],
+      "doc": "The props, life and heron models as glTF."
+    },
+    {
+      "name": "water",
+      "run": "node --import ./tools/register.mjs bake.mjs water",
+      "outputs": [
+        "web/public/data/garden/parts/water.json",
+        "web/public/data/garden/fall_*.bin",
+        "web/public/data/garden/icicles.bin"
+      ],
+      "doc": "The fall solved by the liquid solver and played back, and the icicles (after the stream step)."
+    },
+    {
+      "name": "compress",
+      "run": "node --import ./tools/register.mjs bake.mjs compress",
+      "outputs": [
+        "web/public/data/garden/tex/*_n.webp"
+      ],
+      "doc": "Re-encodes the tiles' normal maps as lossy WebP where the error stays small."
+    }
+  ],
+  "outputs": [
+    "web/public/data/**"
+  ],
+  "params": "daedala.params.json",
+  "page": {
+    "dev": "http://127.0.0.1:5173/",
+    "preview": "http://127.0.0.1:4173/",
+    "run": "npm run dev",
+    "build": "npx vite build web",
+    "dist": "web/dist",
+    "shot": "node tools/shot.mjs <url> <out.png>"
+  },
+  "daedala": ">=0.1.0"
+}

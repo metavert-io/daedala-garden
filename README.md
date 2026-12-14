@@ -4,7 +4,7 @@
 
 A Japanese pond garden made with [Daedala](https://github.com/metavert-io/daedala) and shown live in three.js WebGPU. Every stone, plant, texture, model and map in it comes from Daedala graphs: the ground and the pond, the standing stones and the pebbles, the maples, the pine, the bamboo and the azaleas, the leaf and blossom atlases, the moss, the lantern, the bridge, the deer scarer, the koi and a heron. The stream, the waterfall, the ripples on the pond and the heron's walk run live in the page.
 
-https://github.com/user-attachments/assets/d737a42b-6406-49d0-b25e-c6bb563d3be0
+https://github.com/user-attachments/assets/f222a7ea-0314-41fd-b8cc-ae4a3dd82f78
 
 The page has seasons, the time of day and rain, a tour, and a walker: walk the paths, click things, and throw pebbles into the water.
 
